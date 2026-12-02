@@ -1,0 +1,27 @@
+name: Arsip Harian Cuaca Semarang
+on:
+  schedule:
+    # 00:23 dan 03:23 WIB. Jadwal kedua adalah cadangan.
+    - cron: '23 17,20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: archive-weather-semarang
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Ambil source code
+        uses: actions/checkout@v4
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ambil BMKG, agregasi, simpan dan verifikasi
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: node scripts/archive-weather.mjs
