@@ -1,31 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/auto-archive.js": {
-      "maxDuration": 300
-    },
-    "api/auto-archive-retry-1.js": {
-      "maxDuration": 300
-    },
-    "api/auto-archive-retry-2.js": {
-      "maxDuration": 300
-    },
-    "api/aggregate-weather.js": {
-      "maxDuration": 60
-    }
-  },
-  "crons": [
-    {
-      "path": "/api/auto-archive",
-      "schedule": "0 17 * * *"
-    },
-    {
-      "path": "/api/auto-archive-retry-1",
-      "schedule": "0 19 * * *"
-    },
-    {
-      "path": "/api/auto-archive-retry-2",
-      "schedule": "0 21 * * *"
-    }
-  ]
+    "api/auto-archive.js": { "maxDuration": 300 },
+    "api/auto-archive-retry-1.js": { "maxDuration": 300 },
+    "api/auto-archive-retry-2.js": { "maxDuration": 300 },
+    "api/aggregate-weather.js": { "maxDuration": 60 }
+  }
 }
